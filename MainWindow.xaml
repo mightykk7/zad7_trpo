@@ -1,0 +1,164 @@
+﻿<Window x:Class="zad7.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:zad7"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="470" Width="830">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="270"/>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" BorderThickness="1" BorderBrush="Black" Margin="4">
+            <StackPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Имя" HorizontalAlignment="Left"/>
+                    <StackPanel VerticalAlignment="Center"  Width="225">
+                        <TextBox Text="{Binding CurrentDoctor.Name, Mode=TwoWay}" Height="20" Width="150" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel  Orientation="Horizontal">
+                    <Label Content="Фамилия" HorizontalAlignment="Left"/>
+                    <StackPanel VerticalAlignment="Center"  Width="199">
+                        <TextBox Text="{Binding CurrentDoctor.MiddleName, UpdateSourceTrigger=PropertyChanged}"  Width="150" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Отечество" HorizontalAlignment="Left"/>
+                    <StackPanel VerticalAlignment="Center"  Width="191">
+                        <TextBox Text="{Binding CurrentDoctor.LastName, UpdateSourceTrigger=PropertyChanged}"  Width="150" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Специальность" HorizontalAlignment="Left"/>
+                    <StackPanel VerticalAlignment="Center"  Width="164">
+                        <TextBox Text="{Binding CurrentDoctor.Specialisation, UpdateSourceTrigger=PropertyChanged}"  Width="150" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="Пароль" HorizontalAlignment="Left"/>
+                    <StackPanel VerticalAlignment="Center"  Width="207">
+                        <TextBox Text="{Binding CurrentDoctor.Password, UpdateSourceTrigger=PropertyChanged}"  Width="150" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </StackPanel>
+                <Button Click="Button_Click">Зарегистрироваться</Button>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="0" Grid.Row="2" BorderThickness="1" BorderBrush="Black" Margin="4">
+            <StackPanel VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="ID" HorizontalAlignment="Left"/>
+                <StackPanel VerticalAlignment="Center"  Width="236">
+                        <TextBox Text="{Binding EnterDoctor.Id }" Height="20" Width="150" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel  Orientation="Horizontal">
+                <Label Content="Пароль" HorizontalAlignment="Left"/>
+                <StackPanel VerticalAlignment="Center"  Width="207">
+                        <TextBox Text="{Binding EnterDoctor.Password}" Height="20" Width="150" HorizontalAlignment="Right"/>
+                </StackPanel>
+        </StackPanel>
+            <Button Click="Button_Click_1">Войти</Button>
+        </StackPanel>
+        </Border>
+        <Border Grid.Column="0" Grid.Row="3" BorderThickness="1" BorderBrush="Black" Margin="4">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <Label Content="Имя:" HorizontalAlignment="Left"/>
+                    <Label Content="Фамилия:" HorizontalAlignment="Left"/>
+                    <Label Content="Отчество:" HorizontalAlignment="Left"/>
+                    <Label Content="Специальность:" HorizontalAlignment="Left"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Margin="0,5" Text="{Binding EnterDoctor.Name}"/>
+                    <TextBlock Margin="0,5" Text="{Binding EnterDoctor.LastName}"/>
+                    <TextBlock Margin="0,5" Text="{Binding EnterDoctor.MiddleName}"/>
+                    <TextBlock Margin="0,5" Text="{Binding EnterDoctor.Specialisation}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <StackPanel Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="3" Background="LightGray" Orientation="Horizontal">
+            <Label Content="Количество пользователей и пациентов в системе: "/>
+            <TextBlock Margin="0,5" Text="{Binding UserCount.Count}"></TextBlock>
+        </StackPanel>
+        <Border BorderThickness="1" BorderBrush="Black"  Grid.Column="1" Margin="4">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Поиск по индефикатору"/>
+                <TextBox Text="{Binding EnterPacient.Id, UpdateSourceTrigger=PropertyChanged}"  Width="101" Margin="4"/>
+                <StackPanel>
+                    <Button Height="30" Click="Button_Click_3">Поиск</Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="3" Grid.Row="0" Grid.RowSpan="2" BorderThickness="1" BorderBrush="Black" Margin="4">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <Label Content="Имя:" HorizontalAlignment="Left"/>
+                    <Label Content="Фамилия:" HorizontalAlignment="Left"/>
+                    <Label Content="Отчество:" HorizontalAlignment="Left"/>
+                    <Label Content="Дата рождения:" HorizontalAlignment="Left"/>
+                    <Button Click="Button_Click_2">Добавить пациента</Button>
+                </StackPanel>
+                <StackPanel Width="120">
+                    <TextBox Margin="0,5" Text="{Binding CurrentPacient.Name}"></TextBox>
+                    <TextBox Margin="0,3" Text="{Binding CurrentPacient.LastName}"></TextBox>
+                    <TextBox Margin="0,5" Text="{Binding CurrentPacient.MiddleName}"></TextBox>
+                    <DatePicker SelectedDate="{Binding CurrentPacient.Birthday}" ></DatePicker>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="3" Grid.Row="2" Grid.RowSpan="2" BorderThickness="1" BorderBrush="Black" Margin="4">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <Label Content="Имя:" HorizontalAlignment="Left"/>
+                    <Label Content="Фамилия:" HorizontalAlignment="Left"/>
+                    <Label Content="Отчество:" HorizontalAlignment="Left"/>
+                    <Label Content="Дата рождения:" HorizontalAlignment="Left"/>
+                    <Button Margin="0,5" Click="Button_Click_4">Изменить</Button>
+                    <Button Margin="0,2" Click="Button_Click_5">Сбросить</Button>
+                </StackPanel>
+                <StackPanel Width="135">
+                    <TextBox Text="{Binding UpdatePacient.Name}"  Margin="0,5"></TextBox>
+                    <TextBox Text="{Binding UpdatePacient.LastName}"  Margin="0,3"></TextBox>
+                    <TextBox Text="{Binding UpdatePacient.MiddleName}"  Margin="0,5"></TextBox>
+                    <DatePicker SelectedDate="{Binding UpdatePacient.Birthday}" ></DatePicker>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" BorderThickness="1" BorderBrush="Black" Margin="4">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <Label Content="Имя:" HorizontalAlignment="Left"/>
+                    <Label Content="Фамилия:" HorizontalAlignment="Left"/>
+                    <Label Content="Отчество:" HorizontalAlignment="Left"/>
+                    <Label Content="Дата рождения:" HorizontalAlignment="Left"/>
+                    <Label Content="Последнее посещение:" HorizontalAlignment="Left"/>
+                    <Label Content="Последний доктор:" HorizontalAlignment="Left"/>
+                    <Label Content="Диагноз:" HorizontalAlignment="Left"/>
+                    <Label Content="Рекомендации:" HorizontalAlignment="Left"/>
+                    <Button Click="Button_Click_6">Записать</Button>
+                </StackPanel>
+                <StackPanel Width="135">
+                    <TextBox Margin="0,5" Text="{Binding EnterPacient.Name}" IsEnabled="False"/>
+                    <TextBox Margin="0,3" Text="{Binding EnterPacient.LastName}" IsEnabled="False"/>
+                    <TextBox Margin="0,3" Text="{Binding EnterPacient.MiddleName}" IsEnabled="False"/>
+                    <DatePicker Margin="0,3" SelectedDate="{Binding EnterPacient.Birthday}" IsEnabled="False"/>
+                    <DatePicker Margin="0,1" SelectedDate="{Binding EnterPacient.LastAppointment}"/>
+                    <TextBox  Margin="0,4" Text="{Binding EnterPacient.LastDoctor}" IsEnabled="False"/>
+                    <TextBox Margin="0,3" Text="{Binding EnterPacient.Diagnosis}"/>
+                    <TextBox Margin="0,3" Text="{Binding EnterPacient.Recomendations}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
